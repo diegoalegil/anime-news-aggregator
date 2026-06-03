@@ -10,3 +10,8 @@ spring:
       ddl-auto: validate
   flyway:
     enabled: true
+
+# Never run the scheduled refresh during tests.
+anime-news:
+  refresh:
+    enabled: false

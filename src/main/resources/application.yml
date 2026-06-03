@@ -31,3 +31,14 @@ anime-news:
   http:
     # Hard cap on a single feed response, enforced while streaming (5 MiB).
     max-response-bytes: 5242880
+  refresh:
+    enabled: true
+    fixed-delay: PT30M
+  latest-size: 10
+  sources:
+    - name: Anime News Network
+      url: https://www.animenewsnetwork.com/all/rss.xml
+    - name: MyAnimeList News
+      url: https://myanimelist.net/rss.php?type=news
+    - name: Otaku News
+      url: https://www.otakunews.com/rss/rss.xml
