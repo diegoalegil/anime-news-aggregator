@@ -4,13 +4,20 @@ import io.github.diegoalegil.animenewsaggregator.news.domain.NewsItem;
 import io.github.diegoalegil.animenewsaggregator.news.domain.NewsItemRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
+import java.util.UUID;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -27,6 +34,8 @@ import java.util.stream.Collectors;
 public class NewsItemService {
 
     private static final Logger log = LoggerFactory.getLogger(NewsItemService.class);
+    private static final int MAX_PAGE_SIZE = 100;
+    private static final Sort NEWEST_FIRST = Sort.by(Sort.Direction.DESC, "publishedAt");
 
     private final NewsItemRepository repository;
     private final NewsDeduplicationService deduplicationService;
@@ -68,5 +77,35 @@ public class NewsItemService {
         repository.saveAll(toSave);
         log.debug("Upsert batch: {} inserted, {} updated, {} unchanged", inserted, updated, unchanged);
         return new UpsertResult(inserted, updated, unchanged);
+    }
+
+    @Transactional(readOnly = true)
+    public Page<NewsItem> search(String source, OffsetDateTime from, OffsetDateTime to, String query, Pageable pageable) {
+        int size = Math.min(pageable.getPageSize(), MAX_PAGE_SIZE);
+        Pageable effective = PageRequest.of(pageable.getPageNumber(), size, NEWEST_FIRST);
+        return repository.search(blankToNull(source), from, to, escapeLike(query), effective);
+    }
+
+    @Transactional(readOnly = true)
+    public Optional<NewsItem> findById(UUID id) {
+        return repository.findById(id);
+    }
+
+    @Transactional(readOnly = true)
+    public List<NewsItem> latest(int size) {
+        int capped = Math.min(Math.max(size, 1), MAX_PAGE_SIZE);
+        return repository.findAll(PageRequest.of(0, capped, NEWEST_FIRST)).getContent();
+    }
+
+    private static String escapeLike(String value) {
+        String trimmed = blankToNull(value);
+        if (trimmed == null) {
+            return null;
+        }
+        return trimmed.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
+    }
+
+    private static String blankToNull(String value) {
+        return (value == null || value.isBlank()) ? null : value;
     }
 }
