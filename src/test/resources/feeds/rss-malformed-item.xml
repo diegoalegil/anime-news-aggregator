@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Mixed Quality Feed</title>
+    <link>https://example.org</link>
+    <description>One usable item and one item with no identifier</description>
+    <item>
+      <title>Good Item</title>
+      <link>https://example.org/good</link>
+      <pubDate>Wed, 03 Jun 2026 10:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <category>Only a category, no title, link or guid</category>
+    </item>
+  </channel>
+</rss>

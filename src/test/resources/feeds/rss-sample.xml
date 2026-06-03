@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:content="http://purl.org/rss/1.0/modules/content/"
+     xmlns:dc="http://purl.org/dc/elements/1.1/"
+     xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Sample Anime News</title>
+    <link>https://example.com</link>
+    <description>Sample RSS 2.0 feed</description>
+    <item>
+      <title>First Anime Announcement</title>
+      <link>https://example.com/news/first</link>
+      <guid isPermaLink="true">https://example.com/news/first</guid>
+      <description>A new anime was announced today.</description>
+      <category>News</category>
+      <pubDate>Wed, 03 Jun 2026 14:07:13 -0400</pubDate>
+      <enclosure url="https://example.com/img/first.jpg" type="image/jpeg" length="12345"/>
+    </item>
+    <item>
+      <title>Second Anime Update</title>
+      <link>https://example.com/news/second</link>
+      <guid>https://example.com/news/second</guid>
+      <description>Short description.</description>
+      <content:encoded><![CDATA[<p>Full <strong>HTML</strong> content &amp; details.</p>]]></content:encoded>
+      <dc:creator>Jane Doe</dc:creator>
+      <media:content url="https://example.com/img/second.png" medium="image"/>
+      <pubDate>Wed, 03 Jun 2026 09:00:00 +0000</pubDate>
+    </item>
+  </channel>
+</rss>

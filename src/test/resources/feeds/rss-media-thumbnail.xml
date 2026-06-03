@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Thumbnail Style Feed</title>
+    <link>https://example.net</link>
+    <description>media:thumbnail carries the URL as text content</description>
+    <item>
+      <guid>https://example.net/news/123</guid>
+      <title>Thumbnail Item</title>
+      <description>Has a media thumbnail with the URL as text.</description>
+      <media:thumbnail>https://cdn.example.net/img/thumb.jpg</media:thumbnail>
+      <pubDate>Wed, 03 Jun 2026 07:56:30 -0700</pubDate>
+      <link>https://example.net/news/123</link>
+    </item>
+  </channel>
+</rss>
