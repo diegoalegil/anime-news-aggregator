@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: anime-news-aggregator
+
+server:
+  port: 8080
