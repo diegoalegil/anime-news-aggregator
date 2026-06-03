@@ -2,18 +2,21 @@ package io.github.diegoalegil.animenewsaggregator.news.service;
 
 import io.github.diegoalegil.animenewsaggregator.news.domain.NewsItem;
 import io.github.diegoalegil.animenewsaggregator.news.domain.NewsItemRepository;
+import io.github.diegoalegil.animenewsaggregator.news.domain.NewsItemSpecifications;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -83,7 +86,25 @@ public class NewsItemService {
     public Page<NewsItem> search(String source, OffsetDateTime from, OffsetDateTime to, String query, Pageable pageable) {
         int size = Math.min(pageable.getPageSize(), MAX_PAGE_SIZE);
         Pageable effective = PageRequest.of(pageable.getPageNumber(), size, NEWEST_FIRST);
-        return repository.search(blankToNull(source), from, to, escapeLike(query), effective);
+
+        List<Specification<NewsItem>> filters = new ArrayList<>();
+        String trimmedSource = blankToNull(source);
+        if (trimmedSource != null) {
+            filters.add(NewsItemSpecifications.hasSource(trimmedSource));
+        }
+        if (from != null) {
+            filters.add(NewsItemSpecifications.publishedFrom(from));
+        }
+        if (to != null) {
+            filters.add(NewsItemSpecifications.publishedTo(to));
+        }
+        String term = escapeLike(query);
+        if (term != null) {
+            filters.add(NewsItemSpecifications.titleContains(term.toLowerCase(Locale.ROOT)));
+        }
+
+        Specification<NewsItem> specification = filters.isEmpty() ? null : Specification.allOf(filters);
+        return repository.findAll(specification, effective);
     }
 
     @Transactional(readOnly = true)
