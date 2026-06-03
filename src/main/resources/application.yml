@@ -2,5 +2,22 @@ spring:
   application:
     name: anime-news-aggregator
 
+  datasource:
+    url: jdbc:postgresql://localhost:5432/anime_news
+    username: anime_news
+    password: anime_news
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+  flyway:
+    enabled: true
+
 server:
   port: 8080

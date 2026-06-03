@@ -1,0 +1,9 @@
+# Test profile. The datasource is supplied at runtime by Testcontainers via
+# @ServiceConnection, so no JDBC URL is configured here.
+spring:
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
