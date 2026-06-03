@@ -7,7 +7,9 @@ services:
       POSTGRES_USER: anime_news
       POSTGRES_PASSWORD: anime_news
     ports:
-      - "5432:5432"
+      # Host port is overridable to avoid clashing with a PostgreSQL already
+      # listening on 5432, e.g. ANIME_NEWS_DB_PORT=5433 docker compose up -d
+      - "${ANIME_NEWS_DB_PORT:-5432}:5432"
     volumes:
       # postgres:18 declares its VOLUME at /var/lib/postgresql (data lives under it).
       - anime_news_pgdata:/var/lib/postgresql

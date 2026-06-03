@@ -3,7 +3,7 @@ spring:
     name: anime-news-aggregator
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/anime_news
+    url: jdbc:postgresql://localhost:${ANIME_NEWS_DB_PORT:5432}/anime_news
     username: anime_news
     password: anime_news
 

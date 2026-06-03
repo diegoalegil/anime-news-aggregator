@@ -86,6 +86,14 @@ docker compose ps
 This starts `postgres:18.2-alpine` with database/user/password all set to
 `anime_news` (a local, non-secret development credential).
 
+If you already have something listening on port 5432, override the host port
+(both Compose and the application honour the same variable):
+
+```bash
+ANIME_NEWS_DB_PORT=5433 docker compose up -d
+ANIME_NEWS_DB_PORT=5433 ./mvnw spring-boot:run
+```
+
 ### Run the application
 
 ```bash
