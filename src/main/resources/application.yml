@@ -19,5 +19,15 @@ spring:
   flyway:
     enabled: true
 
+  http:
+    client:
+      connect-timeout: 5s
+      read-timeout: 10s
+
 server:
   port: 8080
+
+anime-news:
+  http:
+    # Hard cap on a single feed response, enforced while streaming (5 MiB).
+    max-response-bytes: 5242880
