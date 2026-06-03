@@ -53,6 +53,15 @@
             <scope>runtime</scope>
         </dependency>
 
+        <!-- Local development convenience: auto-starts docker-compose Postgres on app run.
+             Skipped during tests (Testcontainers manages the database there). -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-docker-compose</artifactId>
+            <scope>runtime</scope>
+            <optional>true</optional>
+        </dependency>
+
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test-classic</artifactId>
