@@ -15,9 +15,14 @@ public class TestcontainersConfiguration {
 
     static final String POSTGRES_IMAGE = "postgres:18.2-alpine";
 
+    // A single container instance shared across every test context (kept alive by
+    // the Spring context cache) so the whole suite uses one database, not one per
+    // context. This keeps the build light on Docker resources.
+    private static final PostgreSQLContainer POSTGRES = new PostgreSQLContainer(POSTGRES_IMAGE);
+
     @Bean
     @ServiceConnection
     PostgreSQLContainer postgresContainer() {
-        return new PostgreSQLContainer(POSTGRES_IMAGE);
+        return POSTGRES;
     }
 }
