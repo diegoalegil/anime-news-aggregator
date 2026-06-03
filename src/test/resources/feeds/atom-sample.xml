@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <title>Sample Atom Feed</title>
+  <link href="https://example.com/" rel="alternate"/>
+  <id>urn:uuid:feed-1</id>
+  <updated>2026-06-03T12:00:00Z</updated>
+  <entry>
+    <title>Atom Entry One</title>
+    <link href="https://example.com/atom/one" rel="alternate"/>
+    <id>urn:uuid:entry-1</id>
+    <summary>Short atom summary.</summary>
+    <content type="html">&lt;p&gt;Full atom content.&lt;/p&gt;</content>
+    <author><name>Atom Author</name></author>
+    <published>2026-06-03T11:30:00Z</published>
+    <updated>2026-06-03T11:45:00Z</updated>
+    <media:thumbnail url="https://example.com/atom/one.jpg"/>
+  </entry>
+  <entry>
+    <title>Atom Entry Two</title>
+    <link href="https://example.com/atom/two" rel="alternate"/>
+    <link href="https://example.com/atom/two.jpg" rel="enclosure" type="image/jpeg"/>
+    <id>urn:uuid:entry-2</id>
+    <summary>Only summary, no content.</summary>
+    <author><name>Second Author</name></author>
+    <updated>2026-06-03T10:00:00+09:00</updated>
+  </entry>
+</feed>

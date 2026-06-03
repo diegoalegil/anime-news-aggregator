@@ -4,6 +4,9 @@ import org.w3c.dom.Element;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Small namespace-aware helpers for reading direct child elements and attributes
  * from a DOM tree. Shared by the feed parsers.
@@ -11,6 +14,18 @@ import org.w3c.dom.NodeList;
 final class DomSupport {
 
     private DomSupport() {
+    }
+
+    static List<Element> childElements(Element parent, String namespaceUri, String localName) {
+        List<Element> result = new ArrayList<>();
+        NodeList children = parent.getChildNodes();
+        for (int i = 0; i < children.getLength(); i++) {
+            Node node = children.item(i);
+            if (node.getNodeType() == Node.ELEMENT_NODE && matches((Element) node, namespaceUri, localName)) {
+                result.add((Element) node);
+            }
+        }
+        return result;
     }
 
     static String childText(Element parent, String localName) {
