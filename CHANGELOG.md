@@ -9,6 +9,15 @@ bump MINOR, and fixes bump PATCH. As of 1.0.0 the public API is considered stabl
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-06-06
+
+### Fixed
+- RSS date parsing no longer rejects a date because of a wrong day-of-week. Real
+  feeds frequently mislabel the weekday (e.g. `Tue` for a Wednesday); the optional
+  day-of-week is now stripped before parsing, so an otherwise valid date is kept
+  instead of dropped (matching ROME's tolerance). Single-digit days are also
+  accepted.
+
 ## [1.0.0] - 2026-06-06
 
 First stable release. A framework-agnostic RSS 2.0 and Atom feed parser for Java
@@ -35,5 +44,6 @@ First stable release. A framework-agnostic RSS 2.0 and Atom feed parser for Java
   in-batch collapse).
 - `model` records — `FeedSource`, `FeedItem` and `NormalizedItem`.
 
-[Unreleased]: https://github.com/diegoalegil/anime-feed-parser/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/diegoalegil/anime-feed-parser/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/diegoalegil/anime-feed-parser/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/diegoalegil/anime-feed-parser/releases/tag/v1.0.0

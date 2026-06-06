@@ -8,6 +8,7 @@ import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Locale;
+import java.util.regex.Pattern;
 
 /**
  * Parses feed dates into {@link OffsetDateTime}. RSS uses RFC-822 style dates
@@ -19,17 +20,25 @@ final class FeedDateParser {
 
     private static final Logger LOG = System.getLogger(FeedDateParser.class.getName());
 
+    // Formatos SIN día de la semana a propósito: lo eliminamos del valor antes
+    // de parsear (ver parseRfc822). Validar el día contra la fecha descartaría
+    // fechas válidas, porque feeds reales lo traen mal con frecuencia; ROME, el
+    // estándar de facto, lo ignora, así que nosotros también.
     private static final List<DateTimeFormatter> RSS_FORMATS = List.of(
-            DateTimeFormatter.RFC_1123_DATE_TIME,
-            DateTimeFormatter.ofPattern("EEE, dd MMM yyyy HH:mm:ss zzz", Locale.ENGLISH),
-            DateTimeFormatter.ofPattern("EEE, dd MMM yyyy HH:mm zzz", Locale.ENGLISH),
-            DateTimeFormatter.ofPattern("dd MMM yyyy HH:mm:ss Z", Locale.ENGLISH));
+            DateTimeFormatter.ofPattern("d MMM yyyy HH:mm:ss zzz", Locale.ENGLISH),
+            DateTimeFormatter.ofPattern("d MMM yyyy HH:mm:ss Z", Locale.ENGLISH),
+            DateTimeFormatter.ofPattern("d MMM yyyy HH:mm zzz", Locale.ENGLISH),
+            DateTimeFormatter.ofPattern("d MMM yyyy HH:mm Z", Locale.ENGLISH));
+
+    private static final Pattern LEADING_DAY_OF_WEEK = Pattern.compile("^[A-Za-z]{1,9},\\s*");
 
     OffsetDateTime parseRfc822(String value) {
         if (value == null || value.isBlank()) {
             return null;
         }
-        String trimmed = value.trim();
+        // Quita el día de la semana opcional ("Tue, "): así un día mal puesto no
+        // invalida una fecha por lo demás correcta.
+        String trimmed = LEADING_DAY_OF_WEEK.matcher(value.trim()).replaceFirst("");
         for (DateTimeFormatter format : RSS_FORMATS) {
             try {
                 return ZonedDateTime.parse(trimmed, format).toOffsetDateTime();

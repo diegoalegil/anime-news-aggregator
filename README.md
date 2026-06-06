@@ -16,14 +16,14 @@ Maven:
 <dependency>
     <groupId>io.github.diegoalegil</groupId>
     <artifactId>anime-feed-parser</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
 </dependency>
 ```
 
 Gradle:
 
 ```kotlin
-implementation("io.github.diegoalegil:anime-feed-parser:1.0.0")
+implementation("io.github.diegoalegil:anime-feed-parser:1.0.1")
 ```
 
 ## Quick start
